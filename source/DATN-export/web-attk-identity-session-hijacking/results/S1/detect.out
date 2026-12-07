@@ -1,0 +1,6 @@
+events=5 alerts=1 incidents=0 recon=0 linkage_accuracy=1.0000 risk_max=0
+[LOW FINDING score=10] user01@datn.local signals=account_login_anomaly
+         user user01@datn.local: account_login_anomaly (low finding, monitoring only; no sensitive action yet)
+timeline: /home/ubuntu/incident/timeline.csv
+alerts  : /home/ubuntu/incident/alerts.log
+summary : /home/ubuntu/incident/incident_summary.json

@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T10:09:09.591Z",
+  "results_dir": "results",
+  "rows": [
+    {
+      "scenario": "S0",
+      "label": "benign",
+      "expectation": "0 alert, 0 incident",
+      "expected": {
+        "incidents": 0,
+        "alerts": 0,
+        "severity": null
+      },
+      "result": "0 incident / 0 finding / 0 alert",
+      "match": true,
+      "incidents": 0,
+      "findings": 0,
+      "alerts": 0,
+      "severity": "none",
+      "risk_score": 0
+    },
+    {
+      "scenario": "S1",
+      "label": "benign",
+      "expectation": "Low, 0 incident",
+      "expected": {
+        "incidents": 0,
+        "severity": "low"
+      },
+      "result": "0 incident / 1 finding (low, 10) / 1 alert",
+      "match": true,
+      "incidents": 0,
+      "findings": 1,
+      "alerts": 1,
+      "severity": "low",
+      "risk_score": 0
+    },
+    {
+      "scenario": "S2",
+      "label": "benign",
+      "expectation": "0 mailbox alert, 0 incident",
+      "expected": {
+        "incidents": 0,
+        "alerts": 0
+      },
+      "result": "0 incident / 0 finding / 0 alert",
+      "match": true,
+      "incidents": 0,
+      "findings": 0,
+      "alerts": 0,
+      "severity": "none",
+      "risk_score": 0
+    },
+    {
+      "scenario": "S3",
+      "label": "attack",
+      "expectation": "1 incident CRITICAL (risk 100), 5 alert",
+      "expected": {
+        "incidents": 1,
+        "alerts": 5,
+        "severity": "critical",
+        "risk_score": 100
+      },
+      "result": "1 incident (critical, score 100) / 5 alert",
+      "match": true,
+      "incidents": 1,
+      "findings": 0,
+      "alerts": 5,
+      "severity": "critical",
+      "risk_score": 100
+    },
+    {
+      "scenario": "S4",
+      "label": "attack",
+      "expectation": "1 incident",
+      "expected": {
+        "incidents": 1
+      },
+      "result": "1 incident (critical, score 100) / 5 alert",
+      "match": true,
+      "incidents": 1,
+      "findings": 0,
+      "alerts": 5,
+      "severity": "critical",
+      "risk_score": 100
+    },
+    {
+      "scenario": "S5",
+      "label": "attack",
+      "expectation": "1 incident High",
+      "expected": {
+        "incidents": 1,
+        "severity": "high"
+      },
+      "result": "1 incident (high, score 60) / 2 alert",
+      "match": true,
+      "incidents": 1,
+      "findings": 0,
+      "alerts": 2,
+      "severity": "high",
+      "risk_score": 60
+    }
+  ],
+  "confusion": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "tn": 3
+  },
+  "precision": 1.0,
+  "recall": 1.0
+}

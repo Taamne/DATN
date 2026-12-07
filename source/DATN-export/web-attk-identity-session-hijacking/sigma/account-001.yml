@@ -1,0 +1,28 @@
+title: DATN Account Hijack - Successful Login
+name: account-001
+id: f8ba053c-c7c3-4ed3-89f8-b91956be39ff
+status: experimental
+description: >
+  A successful DATN Portal login. Correlate this event with a new src_ip or
+  user_agent for the same user_id to identify a valid-account takeover.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+author: DATN
+date: 2026/11/17
+logsource:
+  product: datn
+  service: portal
+detection:
+  selection:
+    event_type: login_success
+    result: success
+  condition: selection
+fields:
+  - user_id
+  - src_ip
+  - user_agent
+falsepositives:
+  - Legitimate login from a new device or location
+level: low
+tags:
+  - attack.t1078

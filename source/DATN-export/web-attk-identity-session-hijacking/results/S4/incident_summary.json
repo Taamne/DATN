@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17T09:52:20.568Z",
+  "log_source": "http://victim-portal:8000/debug/audit",
+  "rules_source": "http://victim-portal:8000/debug/forwarding",
+  "expected_baseline_ip": "172.26.0.4",
+  "metrics": {
+    "events_total": 13,
+    "alerts_total": 5,
+    "alerts_true_positive": 5,
+    "alerts_low_findings": 0,
+    "alerts_false_positive": 0,
+    "alerts_false_negative": 0,
+    "incidents_total": 1,
+    "findings_total": 0,
+    "findings_low": 0,
+    "risk_score_max": 100,
+    "findings_risk_score_max": 0,
+    "primary_events_total": 6,
+    "primary_events_linked": 6,
+    "incident_linkage_accuracy": 1.0,
+    "multi_user_incidents": 0,
+    "recon_events": 1,
+    "forwarding_rules_total": 2,
+    "forwarding_rules_approved": 2,
+    "forwarding_rules_unapproved": 1,
+    "detection_lag_seconds": 1.0,
+    "attack_window_seconds": 0.7,
+    "baseline_clean": false,
+    "clean_baseline_false_positive_alerts": 0
+  },
+  "mitre": {
+    "account_login_anomaly": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "account_hijack": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "mailbox_hijack": {
+      "technique": "T1114.003",
+      "name": "Email Collection: Email Forwarding Rule"
+    },
+    "token_hijack": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    },
+    "session_not_revoked": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    }
+  },
+  "forwarding_diff": {
+    "policy_mode": "allowlist",
+    "approved_inventory": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local"
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "user01.archive@datn.local"
+      }
+    ],
+    "current_rules": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local",
+        "created_at": 1794909126.8940802
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "attacker@datn.local",
+        "created_at": 1794909139.7679763
+      }
+    ],
+    "unapproved": [
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "attacker@datn.local",
+        "created_at": 1794909139.7679763,
+        "matched_by_policy": true
+      }
+    ],
+    "changed": [
+      {
+        "user_id": "user01@datn.local",
+        "approved_target": "user01.archive@datn.local",
+        "current_target": "attacker@datn.local"
+      }
+    ],
+    "missing": [],
+    "counts": {
+      "approved": 2,
+      "current": 2,
+      "unapproved": 1,
+      "changed": 1,
+      "missing": 0
+    }
+  },
+  "recon_events": [
+    {
+      "timestamp": "2026-11-17T09:52:19.621Z",
+      "event_type": "debug_sessions_viewed",
+      "src_ip": "172.26.0.3",
+      "event_id": "evt-1e92047d4e5c4d8faae3b64994313e11"
+    }
+  ],
+  "iocs": {
+    "src_ips": [
+      "172.26.0.3",
+      "172.26.0.4"
+    ],
+    "non_baseline_src_ips": [
+      "172.26.0.3"
+    ],
+    "baseline_src_ips": [
+      "172.26.0.4"
+    ],
+    "user_agents": [
+      "curl/7.68.0"
+    ],
+    "jti": [
+      "jwt-b68606cfb558439486871b4452d5817c",
+      "sess-93fe15babe2c45eb9afdf424db039720",
+      "sess-a29d2ff091a64a3eb243b986f7fa4efd"
+    ],
+    "forward_targets": [
+      "attacker@datn.local"
+    ],
+    "event_ids": [
+      "evt-09bb647bc976410c9fd015ef858f4308",
+      "evt-1e92047d4e5c4d8faae3b64994313e11",
+      "evt-2f6bef21711248c2bf7726a2045df7c0",
+      "evt-3b00d10f8bb6450b95ef2f2a8da1dde3",
+      "evt-7c2ba31fa740471eac1fde3d96b4d98d",
+      "evt-a76a67fe12244d018c2b88d3d7572fbe",
+      "evt-cafee4800f9547a5bd31c26a9973dab6",
+      "evt-e909e87e17dc4daabd6e97146905f74d"
+    ]
+  },
+  "findings": [],
+  "incidents": [
+    {
+      "incident_id": "INC-f541c365",
+      "user_id": "user01@datn.local",
+      "severity": "critical",
+      "risk_score": 100,
+      "mitre": [
+        {
+          "technique": "T1078",
+          "name": "Valid Accounts"
+        },
+        {
+          "technique": "T1114.003",
+          "name": "Email Collection: Email Forwarding Rule"
+        },
+        {
+          "technique": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "related": [
+            "T1528"
+          ]
+        }
+      ],
+      "primary_signals": [
+        "account_hijack",
+        "mailbox_hijack",
+        "token_hijack"
+      ],
+      "supporting_signals": [
+        "session_not_revoked",
+        "recon"
+      ],
+      "signals": [
+        {
+          "type": "account_hijack",
+          "count": 2,
+          "first_seen": "2026-11-17T09:52:19.554Z",
+          "last_seen": "2026-11-17T09:52:19.602Z",
+          "src_ips": [
+            "172.26.0.3"
+          ],
+          "user_agents": [
+            "curl/7.68.0"
+          ],
+          "jti": [
+            "sess-a29d2ff091a64a3eb243b986f7fa4efd"
+          ],
+          "forward_targets": [],
+          "event_ids": [
+            "evt-a76a67fe12244d018c2b88d3d7572fbe",
+            "evt-cafee4800f9547a5bd31c26a9973dab6"
+          ]
+        },
+        {
+          "type": "mailbox_hijack",
+          "count": 2,
+          "first_seen": "2026-11-17T09:52:19.776Z",
+          "last_seen": "2026-11-17T09:52:19.820Z",
+          "src_ips": [
+            "172.26.0.3"
+          ],
+          "user_agents": [
+            "curl/7.68.0"
+          ],
+          "jti": [
+            "sess-a29d2ff091a64a3eb243b986f7fa4efd"
+          ],
+          "forward_targets": [
+            "attacker@datn.local"
+          ],
+          "event_ids": [
+            "evt-3b00d10f8bb6450b95ef2f2a8da1dde3",
+            "evt-2f6bef21711248c2bf7726a2045df7c0"
+          ]
+        },
+        {
+          "type": "recon",
+          "count": 1,
+          "first_seen": "2026-11-17T09:52:19.621Z",
+          "last_seen": "2026-11-17T09:52:19.621Z",
+          "src_ips": [
+            "172.26.0.3"
+          ],
+          "user_agents": [
+            "curl/7.68.0"
+          ],
+          "jti": [],
+          "forward_targets": [],
+          "event_ids": [
+            "evt-1e92047d4e5c4d8faae3b64994313e11"
+          ]
+        },
+        {
+          "type": "session_not_revoked",
+          "count": 1,
+          "first_seen": "2026-11-17T09:52:20.094Z",
+          "last_seen": "2026-11-17T09:52:20.094Z",
+          "src_ips": [
+            "172.26.0.4"
+          ],
+          "user_agents": [
+            "curl/7.68.0"
+          ],
+          "jti": [
+            "sess-93fe15babe2c45eb9afdf424db039720"
+          ],
+          "forward_targets": [],
+          "event_ids": [
+            "evt-e909e87e17dc4daabd6e97146905f74d"
+          ]
+        },
+        {
+          "type": "token_hijack",
+          "count": 2,
+          "first_seen": "2026-11-17T09:52:19.732Z",
+          "last_seen": "2026-11-17T09:52:20.220Z",
+          "src_ips": [
+            "172.26.0.3"
+          ],
+          "user_agents": [
+            "curl/7.68.0"
+          ],
+          "jti": [
+            "jwt-b68606cfb558439486871b4452d5817c"
+          ],
+          "forward_targets": [],
+          "event_ids": [
+            "evt-09bb647bc976410c9fd015ef858f4308",
+            "evt-7c2ba31fa740471eac1fde3d96b4d98d"
+          ]
+        }
+      ],
+      "src_ips": [
+        "172.26.0.3",
+        "172.26.0.4"
+      ],
+      "user_agents": [
+        "curl/7.68.0"
+      ],
+      "jti": [
+        "jwt-b68606cfb558439486871b4452d5817c",
+        "sess-93fe15babe2c45eb9afdf424db039720",
+        "sess-a29d2ff091a64a3eb243b986f7fa4efd"
+      ],
+      "forward_targets": [
+        "attacker@datn.local"
+      ],
+      "first_seen": "2026-11-17T09:52:19.554Z",
+      "last_seen": "2026-11-17T09:52:20.220Z",
+      "event_ids": [
+        "evt-a76a67fe12244d018c2b88d3d7572fbe",
+        "evt-cafee4800f9547a5bd31c26a9973dab6",
+        "evt-09bb647bc976410c9fd015ef858f4308",
+        "evt-3b00d10f8bb6450b95ef2f2a8da1dde3",
+        "evt-2f6bef21711248c2bf7726a2045df7c0",
+        "evt-7c2ba31fa740471eac1fde3d96b4d98d",
+        "evt-e909e87e17dc4daabd6e97146905f74d",
+        "evt-1e92047d4e5c4d8faae3b64994313e11"
+      ],
+      "summary": "user user01@datn.local: account_hijack, mailbox_hijack, token_hijack (session_not_revoked, recon)"
+    }
+  ]
+}

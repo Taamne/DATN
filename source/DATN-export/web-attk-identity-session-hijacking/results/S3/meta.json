@@ -1,0 +1,11 @@
+{
+  "scenario": "S3",
+  "label": "attack",
+  "expectation": "1 incident CRITICAL (risk 100), 5 alert",
+  "expected": {
+    "incidents": 1,
+    "alerts": 5,
+    "severity": "critical",
+    "risk_score": 100
+  }
+}

@@ -1,0 +1,27 @@
+title: DATN JWT Reused From Multiple Source IPs
+name: token-001
+id: ed01df5f-55d0-4cf3-8049-60ba4d5c6f66
+status: experimental
+description: >
+  Correlates api-access events grouped by jti. Two or more distinct src_ip
+  values in a 5-minute window indicate that the same bearer token was used
+  from more than one client context.
+references:
+  - https://attack.mitre.org/techniques/T1550/001/
+  - https://attack.mitre.org/techniques/T1528/
+author: DATN
+date: 2026/11/17
+correlation:
+  type: value_count
+  rules:
+    - api-access
+  group-by:
+    - jti
+  timespan: 5m
+  condition:
+    gte: 2
+    field: src_ip
+level: high
+tags:
+  - attack.t1550.001
+  - attack.t1528

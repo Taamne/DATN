@@ -1,0 +1,7 @@
+events=15 alerts=5 incidents=1 recon=1 linkage_accuracy=1.0000 risk_max=100
+[CRITICAL score=100] user01@datn.local signals=account_hijack,mailbox_hijack,token_hijack
+         supporting=session_not_revoked,recon
+         ioc_ips=172.26.0.3,172.26.0.4 ioc_jti=jwt-b8a541ab7b454c339e456462ebb07f4f,sess-97da0e32c94b4692b387d7426c0f0673,sess-aa449de7c83c4c1e8728ec14b61daa19 forward=attacker@datn.local
+timeline: /home/ubuntu/incident/timeline.csv
+alerts  : /home/ubuntu/incident/alerts.log
+summary : /home/ubuntu/incident/incident_summary.json

@@ -1,0 +1,9 @@
+{
+  "scenario": "S2",
+  "label": "benign",
+  "expectation": "0 mailbox alert, 0 incident",
+  "expected": {
+    "incidents": 0,
+    "alerts": 0
+  }
+}

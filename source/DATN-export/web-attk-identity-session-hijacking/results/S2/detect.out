@@ -1,0 +1,5 @@
+events=4 alerts=0 incidents=0 recon=0 linkage_accuracy=1.0000 risk_max=0
+No correlated incident or finding found (clean baseline).
+timeline: /home/ubuntu/incident/timeline.csv
+alerts  : /home/ubuntu/incident/alerts.log
+summary : /home/ubuntu/incident/incident_summary.json

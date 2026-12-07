@@ -1,0 +1,26 @@
+title: DATN Identity and Session Hijack Incident
+name: incident-001
+id: 23412edb-acb0-4b76-bd32-c0f15140b910
+status: experimental
+description: >
+  Temporal correlation of account, mailbox and token signals for the same
+  user_id within 15 minutes. This is the SIEM equivalent of the detect.py
+  multi-signal incident.
+references:
+  - https://attack.mitre.org/techniques/T1078/
+  - https://attack.mitre.org/techniques/T1114/003/
+  - https://attack.mitre.org/techniques/T1550/001/
+author: DATN
+date: 2026/11/17
+correlation:
+  type: temporal
+  rules:
+    - account-001
+    - mailbox-001
+    - token-001
+  group-by:
+    - user_id
+  timespan: 15m
+level: critical
+tags:
+  - attack.collection

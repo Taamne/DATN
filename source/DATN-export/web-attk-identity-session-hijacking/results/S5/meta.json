@@ -1,0 +1,9 @@
+{
+  "scenario": "S5",
+  "label": "attack",
+  "expectation": "1 incident High",
+  "expected": {
+    "incidents": 1,
+    "severity": "high"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scenario": "S1",
+  "label": "benign",
+  "expectation": "Low, 0 incident",
+  "expected": {
+    "incidents": 0,
+    "severity": "low"
+  }
+}

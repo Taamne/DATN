@@ -1,0 +1,29 @@
+title: DATN API Bearer Token Access
+name: api-access
+id: 2df85553-93e2-4a8f-806e-08aabcdeb475
+status: experimental
+description: >
+  Base rule for JWT-authenticated API access. The token-001 correlation rule
+  counts distinct src_ip values per jti within 5 minutes.
+references:
+  - https://attack.mitre.org/techniques/T1550/001/
+author: DATN
+date: 2026/11/17
+logsource:
+  product: datn
+  service: portal
+detection:
+  selection:
+    event_type: api_access
+    result: success
+  condition: selection
+fields:
+  - user_id
+  - jti
+  - src_ip
+  - user_agent
+falsepositives:
+  - Legitimate access from several NAT egress addresses
+level: informational
+tags:
+  - attack.t1550.001

@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17T09:51:08.530Z",
+  "log_source": "http://victim-portal:8000/debug/audit",
+  "rules_source": "http://victim-portal:8000/debug/forwarding",
+  "expected_baseline_ip": "172.26.0.4",
+  "metrics": {
+    "events_total": 5,
+    "alerts_total": 1,
+    "alerts_true_positive": 0,
+    "alerts_low_findings": 1,
+    "alerts_false_positive": 0,
+    "alerts_false_negative": 0,
+    "incidents_total": 0,
+    "findings_total": 1,
+    "findings_low": 1,
+    "risk_score_max": 0,
+    "findings_risk_score_max": 10,
+    "primary_events_total": 0,
+    "primary_events_linked": 0,
+    "incident_linkage_accuracy": 1.0,
+    "multi_user_incidents": 0,
+    "recon_events": 0,
+    "forwarding_rules_total": 2,
+    "forwarding_rules_approved": 2,
+    "forwarding_rules_unapproved": 0,
+    "detection_lag_seconds": 0.4,
+    "attack_window_seconds": 0.0,
+    "baseline_clean": false,
+    "clean_baseline_false_positive_alerts": 0
+  },
+  "mitre": {
+    "account_login_anomaly": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "account_hijack": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "mailbox_hijack": {
+      "technique": "T1114.003",
+      "name": "Email Collection: Email Forwarding Rule"
+    },
+    "token_hijack": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    },
+    "session_not_revoked": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    }
+  },
+  "forwarding_diff": {
+    "policy_mode": "allowlist",
+    "approved_inventory": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local"
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "user01.archive@datn.local"
+      }
+    ],
+    "current_rules": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local",
+        "created_at": 1794909056.1150203
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "user01.archive@datn.local",
+        "created_at": 1794909056.1148877
+      }
+    ],
+    "unapproved": [],
+    "changed": [],
+    "missing": [],
+    "counts": {
+      "approved": 2,
+      "current": 2,
+      "unapproved": 0,
+      "changed": 0,
+      "missing": 0
+    }
+  },
+  "recon_events": [],
+  "iocs": {
+    "src_ips": [],
+    "non_baseline_src_ips": [],
+    "baseline_src_ips": [],
+    "user_agents": [],
+    "jti": [],
+    "forward_targets": [],
+    "event_ids": []
+  },
+  "findings": [
+    {
+      "finding_id": "FND-19062e7f",
+      "kind": "finding",
+      "user_id": "user01@datn.local",
+      "severity": "low",
+      "risk_score": 10,
+      "mitre": [
+        {
+          "technique": "T1078",
+          "name": "Valid Accounts"
+        }
+      ],
+      "signals": [
+        {
+          "type": "account_login_anomaly",
+          "count": 1,
+          "first_seen": "2026-11-17T09:51:08.139Z",
+          "last_seen": "2026-11-17T09:51:08.139Z",
+          "src_ips": [
+            "172.26.0.3"
+          ],
+          "user_agents": [
+            "Mozilla/5.0 DATN-S1"
+          ],
+          "jti": [
+            "sess-658a89f9f8bc47df850f72aec00eb51d"
+          ],
+          "forward_targets": [],
+          "event_ids": [
+            "evt-5d941cedf51b4b3eb37293c3e3b72300"
+          ]
+        }
+      ],
+      "src_ips": [
+        "172.26.0.3"
+      ],
+      "user_agents": [
+        "Mozilla/5.0 DATN-S1"
+      ],
+      "jti": [
+        "sess-658a89f9f8bc47df850f72aec00eb51d"
+      ],
+      "first_seen": "2026-11-17T09:51:08.139Z",
+      "last_seen": "2026-11-17T09:51:08.139Z",
+      "event_ids": [
+        "evt-5d941cedf51b4b3eb37293c3e3b72300"
+      ],
+      "summary": "user user01@datn.local: account_login_anomaly (low finding, monitoring only; no sensitive action yet)"
+    }
+  ],
+  "incidents": []
+}

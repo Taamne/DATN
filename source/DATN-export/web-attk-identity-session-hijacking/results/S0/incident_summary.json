@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-17T09:50:46.467Z",
+  "log_source": "http://victim-portal:8000/debug/audit",
+  "rules_source": "http://victim-portal:8000/debug/forwarding",
+  "expected_baseline_ip": "172.26.0.4",
+  "metrics": {
+    "events_total": 4,
+    "alerts_total": 0,
+    "alerts_true_positive": 0,
+    "alerts_low_findings": 0,
+    "alerts_false_positive": 0,
+    "alerts_false_negative": 0,
+    "incidents_total": 0,
+    "findings_total": 0,
+    "findings_low": 0,
+    "risk_score_max": 0,
+    "findings_risk_score_max": 0,
+    "primary_events_total": 0,
+    "primary_events_linked": 0,
+    "incident_linkage_accuracy": 1.0,
+    "multi_user_incidents": 0,
+    "recon_events": 0,
+    "forwarding_rules_total": 2,
+    "forwarding_rules_approved": 2,
+    "forwarding_rules_unapproved": 0,
+    "detection_lag_seconds": 0.0,
+    "attack_window_seconds": 0.0,
+    "baseline_clean": true,
+    "clean_baseline_false_positive_alerts": 0
+  },
+  "mitre": {
+    "account_login_anomaly": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "account_hijack": {
+      "technique": "T1078",
+      "name": "Valid Accounts"
+    },
+    "mailbox_hijack": {
+      "technique": "T1114.003",
+      "name": "Email Collection: Email Forwarding Rule"
+    },
+    "token_hijack": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    },
+    "session_not_revoked": {
+      "technique": "T1550.001",
+      "name": "Use Alternate Authentication Material: Application Access Token",
+      "related": [
+        "T1528"
+      ]
+    }
+  },
+  "forwarding_diff": {
+    "policy_mode": "allowlist",
+    "approved_inventory": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local"
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "user01.archive@datn.local"
+      }
+    ],
+    "current_rules": [
+      {
+        "user_id": "admin@datn.local",
+        "target_address": "assistant@datn.local",
+        "created_at": 1794909034.215709
+      },
+      {
+        "user_id": "user01@datn.local",
+        "target_address": "user01.archive@datn.local",
+        "created_at": 1794909034.2156827
+      }
+    ],
+    "unapproved": [],
+    "changed": [],
+    "missing": [],
+    "counts": {
+      "approved": 2,
+      "current": 2,
+      "unapproved": 0,
+      "changed": 0,
+      "missing": 0
+    }
+  },
+  "recon_events": [],
+  "iocs": {
+    "src_ips": [],
+    "non_baseline_src_ips": [],
+    "baseline_src_ips": [],
+    "user_agents": [],
+    "jti": [],
+    "forward_targets": [],
+    "event_ids": []
+  },
+  "findings": [],
+  "incidents": []
+}

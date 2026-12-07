@@ -1,0 +1,34 @@
+title: DATN Mailbox Forwarding Rule or Forwarded Copy
+name: mailbox-001
+id: cfc14e50-a463-4d91-a67f-ece3162831ef
+status: experimental
+description: >
+  Detects creation or update of a mailbox forwarding rule, or a mail copy
+  forwarded by a rule. The SIEM should compare the rule value with the approved inventory
+  (known_forwarding.json + allowlist policy).
+references:
+  - https://attack.mitre.org/techniques/T1114/003/
+author: DATN
+date: 2026/11/17
+logsource:
+  product: datn
+  service: portal
+detection:
+  selection:
+    event_type:
+      - mailbox_rule_created
+      - mailbox_rule_updated
+      - mail_forwarded
+    result: success
+  condition: selection
+fields:
+  - user_id
+  - mailbox
+  - rule
+  - src_ip
+falsepositives:
+  - Approved forwarding rule from the known inventory
+level: high
+tags:
+  - attack.collection
+  - attack.t1114.003
